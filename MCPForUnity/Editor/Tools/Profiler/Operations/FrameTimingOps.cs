@@ -8,13 +8,7 @@ namespace MCPForUnity.Editor.Tools.Profiler
     {
         internal static object GetFrameTiming(JObject @params)
         {
-            if (!FrameTimingManager.IsFeatureEnabled())
-            {
-                return new ErrorResponse(
-                    "Frame Timing Stats is not enabled. "
-                    + "Enable it in Project Settings > Player > Other Settings > 'Frame Timing Stats', "
-                    + "or use a Development Build (always enabled).");
-            }
+            
 
             FrameTimingManager.CaptureFrameTimings();
             var timings = new FrameTiming[1];
@@ -33,12 +27,7 @@ namespace MCPForUnity.Editor.Tools.Profiler
             {
                 available = true,
                 cpu_frame_time_ms = t.cpuFrameTime,
-                cpu_main_thread_frame_time_ms = t.cpuMainThreadFrameTime,
-                cpu_main_thread_present_wait_time_ms = t.cpuMainThreadPresentWaitTime,
-                cpu_render_thread_frame_time_ms = t.cpuRenderThreadFrameTime,
                 gpu_frame_time_ms = t.gpuFrameTime,
-                frame_start_timestamp = t.frameStartTimestamp,
-                first_submit_timestamp = t.firstSubmitTimestamp,
                 cpu_time_present_called = t.cpuTimePresentCalled,
                 cpu_time_frame_complete = t.cpuTimeFrameComplete,
                 height_scale = t.heightScale,

@@ -125,7 +125,6 @@ namespace MCPForUnity.Editor.Tools.Profiler
                 case "scripts": return ProfilerCategory.Scripts;
                 case "memory": return ProfilerCategory.Memory;
                 case "physics": return ProfilerCategory.Physics;
-                case "physics2d": return ProfilerCategory.Physics2D;
                 case "animation": return ProfilerCategory.Animation;
                 case "audio": return ProfilerCategory.Audio;
                 case "lighting": return ProfilerCategory.Lighting;
